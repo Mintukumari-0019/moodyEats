@@ -27,6 +27,11 @@ const Add = () => {
             return null;
         }
 
+        if (!data.name.trim() || !data.description.trim()) {
+            toast.error('Please enter both dish name and description');
+            return null;
+        }
+
         if (Number(data.price) <= 0) {
             toast.error('Please enter a valid price greater than 0');
             return null;

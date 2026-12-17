@@ -71,6 +71,11 @@ const List = () => {
     e.preventDefault();
     if (!editingItem) return;
 
+    if (!editingItem.name.trim() || !editingItem.description.trim()) {
+      toast.error("Please enter both dish name and description");
+      return;
+    }
+
     if (Number(editingItem.price) <= 0) {
       toast.error("Please enter a valid price greater than 0");
       return;
@@ -84,8 +89,7 @@ const List = () => {
         description: editingItem.description,
         price: editingItem.price,
         category: editingItem.category,
-        imageFile: editImage,
-        currentImage: editingItem.currentImage
+        imageFile: editImage
       });
 
       if (res.success) {
@@ -239,6 +243,7 @@ const List = () => {
                     if (e.target.files && e.target.files[0]) {
                       setEditImage(e.target.files[0]);
                     }
+                    e.target.value = '';
                   }} 
                 />
                 <label htmlFor="editImageFile" className='edit-image-preview-label'>
@@ -291,12 +296,13 @@ const List = () => {
               </div>
 
               <div className='edit-input-group'>
-                <label>Description</label>
+                <label>Description *</label>
                 <textarea 
                   name="description" 
                   rows="3" 
                   value={editingItem.description} 
                   onChange={handleEditChange} 
+                  required 
                 />
               </div>
 
