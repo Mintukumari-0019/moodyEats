@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { food_list as defaultFoodList, menu_list } from "../assets/assets";
+import { menu_list } from "../assets/assets";
 import axios from "axios";
 import { fetchAllFoods, subscribeToFoodUpdates } from "../services/foodService";
 
@@ -7,7 +7,7 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
     const url = import.meta.env.VITE_API_URL || "http://localhost:4000";
-    const [food_list, setFoodList] = useState(defaultFoodList);
+    const [food_list, setFoodList] = useState([]);
     const [cartItems, setCartItems] = useState({});
     const [token, setToken] = useState("");
     const [user, setUser] = useState(null);
@@ -136,11 +136,9 @@ const StoreContextProvider = (props) => {
     const fetchFoodList = async () => {
         try {
             const foods = await fetchAllFoods(url);
-            if (foods && foods.length > 0) {
-                setFoodList(foods);
-            }
+            setFoodList(foods || []);
         } catch (error) {
-            console.log("Error loading food list:", error.message);
+            console.error("Error loading food list:", error.message);
         }
     };
 
